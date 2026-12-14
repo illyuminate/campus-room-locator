@@ -9,8 +9,17 @@ from werkzeug.security import generate_password_hash, check_password_hash
 app = Flask(__name__)
 app.secret_key = 'cvsu_bacoor2026'
 
-# Always use the campus.db that sits next to app.py
-DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "campus.db")
+import shutil
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+SOURCE_DB = os.path.join(BASE_DIR, "campus.db")
+
+if os.environ.get("VERCEL"):
+    DB_PATH = "/tmp/campus.db"
+    if not os.path.exists(DB_PATH):
+        shutil.copyfile(SOURCE_DB, DB_PATH)
+else:
+    DB_PATH = SOURCE_DB
 
 def db_connection():
     connection = sqlite3.connect(DB_PATH)
