@@ -7,7 +7,7 @@ from flask import Flask, render_template, request, flash, redirect, url_for, ses
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
-app.secret_key = 'cvsu_bacoor2026'
+app.secret_key = os.environ["SECRET_KEY"]
 
 import shutil
 
